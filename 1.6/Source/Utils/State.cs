@@ -347,11 +347,17 @@ namespace PerspectiveShift
             }
         }
 
+        public static bool SleepHidesMap =>
+            PerspectiveShiftMod.settings.sleepingPreventsVision && SleepOverlayApplies && !Avatar.pawn.Awake();
+
+        private static bool SleepOverlayApplies =>
+            IsActive && Avatar?.pawn != null && Avatar.pawn.Spawned && Avatar.pawn.Map == Find.CurrentMap;
+
         public static void DrawSleepOverlay()
         {
             if (!PerspectiveShiftMod.settings.sleepingPreventsVision) return;
 
-            if (!IsActive || !Avatar.pawn.Spawned || Avatar.pawn.Map != Find.CurrentMap)
+            if (!SleepOverlayApplies)
             {
                 sleepFade = 0f;
                 lastSleepFadeTime = -1f;
