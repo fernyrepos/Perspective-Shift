@@ -90,6 +90,7 @@ namespace PerspectiveShift
         }
 
         public static int authenticPawnId = -1;
+        public static Pawn lastAvatarPawn;
         public static Avatar Avatar;
         public static PlaystyleMode CurrentMode = PlaystyleMode.Director;
         public static bool DrawingTopRightGizmos = false;
@@ -103,7 +104,8 @@ namespace PerspectiveShift
         public static ForcedInteractionOutcome forcedInteraction = ForcedInteractionOutcome.None;
         public static bool pendingDeathMenu = false;
         public static bool permadeath = false;
-        public static bool allowDirectorInAuthentic = false;
+        public static bool allowDirectorInAuthentic = true;
+        public static bool awarenessLockedToCharacter = false;
         public static bool shownControlsDialog = false;
         private const float ControlsDialogDelay = 10f;
         private static float controlsDialogDueAt = -1f;
@@ -147,6 +149,7 @@ namespace PerspectiveShift
         public static void SetAvatar(Pawn pawn, bool showMessage = false)
         {
             pendingDeathMenu = false;
+            lastAvatarPawn = pawn;
             if (CurrentMode == PlaystyleMode.Authentic && authenticPawnId == -1)
                 authenticPawnId = pawn.thingIDNumber;
 
@@ -174,6 +177,54 @@ namespace PerspectiveShift
             }
             if (showMessage)
                 Messages.Message("PS_ControlTaken".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.NeutralEvent);
+        }
+
+        public static bool DirectorToggleAvailable
+        {
+            get
+            {
+                if (PerspectiveShiftMod.settings.totalFreedom) return true;
+                if (CurrentMode == PlaystyleMode.Dynamic) return true;
+                if (CurrentMode == PlaystyleMode.Authentic) return allowDirectorInAuthentic;
+                return false;
+            }
+        }
+
+        public static void HandleDirectorToggleBinding()
+        {
+            if (Event.current.type != EventType.KeyDown) return;
+            if (!DefsOf.PS_ToggleDirectorView.KeyDownEvent) return;
+            if (Current.ProgramState != ProgramState.Playing) return;
+            if (ControlsFrozen) return;
+
+            Event.current.Use();
+
+            if (!DirectorToggleAvailable)
+            {
+                Messages.Message("PS_DirectorToggleUnavailable".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            if (Avatar?.pawn != null)
+            {
+                ClearAvatar();
+                return;
+            }
+
+            var target = lastAvatarPawn;
+            if (target == null || target.Dead || target.Destroyed || !target.Spawned)
+            {
+                Messages.Message("PS_DirectorToggleNoCharacter".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            if (target.InMentalState)
+            {
+                Messages.Message("PawnIsInMentalState".Translate(target), target, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            SetAvatar(target, showMessage: true);
         }
 
         public static void ClearAvatar()

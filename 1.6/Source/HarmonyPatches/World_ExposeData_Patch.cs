@@ -15,8 +15,10 @@ namespace PerspectiveShift
             Scribe_Values.Look(ref State.pendingDeathMenu, "PS_PendingDeathMenu", false);
             Scribe_Values.Look(ref State.permadeath, "PS_Permadeath", false);
             Scribe_Values.Look(ref State.allowDirectorInAuthentic, "PS_AllowDirectorInAuthentic", false);
+            Scribe_Values.Look(ref State.awarenessLockedToCharacter, "PS_AwarenessLockedToCharacter", false);
             Scribe_Values.Look(ref State.shownControlsDialog, "PS_ShownControlsDialog", false);
             Scribe_Values.Look(ref State.authenticPawnId, "PS_AuthenticPawnId", -1);
+            Scribe_References.Look(ref State.lastAvatarPawn, "PS_LastAvatarPawn", true);
             Scribe_Collections.Look(ref State.seekAtWillPawns, "PS_SeekAtWillPawns", LookMode.Value);
             Scribe_Values.Look(ref State.fulfillNeeds, "PS_FulfillNeeds", false);
             Scribe_Values.Look(ref State.returnAfterFulfillment, "PS_ReturnAfterFulfillment", true);

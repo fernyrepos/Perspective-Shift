@@ -25,8 +25,10 @@ namespace PerspectiveShift
                 State.autoNeedThresholds = new Dictionary<AutoNeed, float>();
                 State.pendingDeathMenu = false;
                 State.permadeath = false;
-                State.allowDirectorInAuthentic = false;
+                State.allowDirectorInAuthentic = true;
+                State.awarenessLockedToCharacter = false;
                 State.authenticPawnId = -1;
+                State.lastAvatarPawn = null;
                 ModCompatibility.ClearCaches();
                 ScenPart_StartingAnimal_PlayerStartingThings_Patch.ClearCache();
             }

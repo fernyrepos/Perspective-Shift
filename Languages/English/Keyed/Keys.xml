@@ -6,6 +6,8 @@
     <PS_ReturnToDirector>Return to director view</PS_ReturnToDirector>
     <PS_AuthenticLocked>Locked to character</PS_AuthenticLocked>
     <PS_AuthenticLockedReason>Authentic mode prevents switching characters.</PS_AuthenticLockedReason>
+    <PS_DirectorToggleUnavailable>Your playstyle does not allow switching between director view and a character.</PS_DirectorToggleUnavailable>
+    <PS_DirectorToggleNoCharacter>There is no character to return to. Inhabit one first.</PS_DirectorToggleNoCharacter>
     <PS_PickedUp>Picked up {0}</PS_PickedUp>
     <PS_MoveCancelled>Move cancelled</PS_MoveCancelled>
     <PS_ControlTaken>You are now {0}.</PS_ControlTaken>
@@ -247,6 +249,8 @@
     <PS_PermadeathDesc>With this toggle enabled, for the duration of this run you will not be able to swap to any other pawns or back to director mode to continue your run after you die. You are your only hope.\n\nRecommended only for players willing to lose everything, there is no going back after using this toggle.</PS_PermadeathDesc>
     <PS_AllowSwitchingToDirectorMode>Allow switching to director mode</PS_AllowSwitchingToDirectorMode>
     <PS_AllowSwitchingToDirectorModeDesc>With this toggle enabled, for the duration of this run you may switch to director mode whenever you'd like. However, you are still forced to embody only one colonist and to protect their life.\n\nRecommended for players who want to embody a specific character, but would like to optionally keep the original gameplay fully intact.</PS_AllowSwitchingToDirectorModeDesc>
+    <PS_AwarenessLockedToCharacter>Awareness remains locked to character</PS_AwarenessLockedToCharacter>
+    <PS_AwarenessLockedToCharacterDesc>With this toggle enabled, switching to director mode does not increase your awareness, instead keeping your understanding locked to only your primary character.</PS_AwarenessLockedToCharacterDesc>
     <PS_SprintFoodDrainMultiplier>Sprint food drain multiplier: {0}</PS_SprintFoodDrainMultiplier>
     <PS_SprintSleepDrainMultiplier>Sprint sleep drain multiplier: {0}</PS_SprintSleepDrainMultiplier>
     <PS_SeekAtWill>Passively seek</PS_SeekAtWill>

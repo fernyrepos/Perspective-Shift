@@ -11,6 +11,7 @@ namespace PerspectiveShift
         {
             if (Event.current.type != EventType.Repaint)
             {
+                State.HandleDirectorToggleBinding();
                 State.OnGUI();
             }
         }

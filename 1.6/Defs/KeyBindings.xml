@@ -77,6 +77,12 @@
     </KeyBindingDef>
 
     <KeyBindingDef>
+        <defName>PS_ToggleDirectorView</defName>
+        <label>Toggle director view</label>
+        <category>PS_Controls</category>
+    </KeyBindingDef>
+
+    <KeyBindingDef>
         <defName>PS_DoRecreation</defName>
         <label>Do Recreation</label>
         <category>PS_Controls</category>

@@ -31,6 +31,9 @@ namespace PerspectiveShift
         public static readonly bool AlphaBooksAvailable;
         public static readonly bool DiscoveriesAvailable;
         public static readonly bool IsoRimAvailable;
+        public static readonly bool SurveillanceShiftAvailable;
+
+        private static FieldInfo ssAwarenessModeField;
 
         private static Func<bool> isoRimViewReady;
         private static Func<float> isoRimViewYaw;
@@ -193,6 +196,10 @@ namespace PerspectiveShift
             IsoRimAvailable = ModsConfig.IsActive("Peren.IsoRim17") || ModsConfig.IsActive("connor.isorim");
             if (IsoRimAvailable && !TryInit("IsoRim", InitIsoRimCompat))
                 IsoRimAvailable = false;
+
+            SurveillanceShiftAvailable = ModsConfig.IsActive("ferny.SurveillanceShift");
+            if (SurveillanceShiftAvailable && !TryInit("SurveillanceShift", InitSurveillanceShiftCompat))
+                SurveillanceShiftAvailable = false;
 
             ThemingModAvailable = ModsConfig.IsActive("ferny.themingformodpack");
         }
@@ -403,6 +410,21 @@ namespace PerspectiveShift
             if (!Require(ref alphaBookType, () => AccessTools.TypeByName("AlphaBooks.Book_NotAutoReadable"), "Book_NotAutoReadable type", "AlphaBooks")) return false;
             if (!Require(ref AlphaBookReadingJob, () => DefDatabase<JobDef>.GetNamedSilentFail("ABooks_Reading"), "ABooks_Reading job", "AlphaBooks")) return false;
             return true;
+        }
+
+        private static bool InitSurveillanceShiftCompat()
+        {
+            return Require(ref ssAwarenessModeField, () => AccessTools.Field("SurveillanceShift.State:AwarenessMode"), "State.AwarenessMode field", "SurveillanceShift");
+        }
+
+        public static bool SurveillanceShiftLimitedAwareness
+        {
+            get
+            {
+                if (!SurveillanceShiftAvailable) return false;
+                var mode = ssAwarenessModeField.GetValue(null);
+                return mode != null && (int)mode == 1;
+            }
         }
 
         private static bool InitDiscoveriesCompat()

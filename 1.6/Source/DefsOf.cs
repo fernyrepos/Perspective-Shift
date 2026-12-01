@@ -17,6 +17,7 @@ namespace PerspectiveShift
         public static KeyBindingDef PS_NeedsTab;
         public static KeyBindingDef PS_EatFood;
         public static KeyBindingDef PS_DoRecreation;
+        public static KeyBindingDef PS_ToggleDirectorView;
         public static SoundDef PS_PackInventory;
         public static SoundDef PS_NeedsDone;
         public static SoundDef PS_StorageOpen;

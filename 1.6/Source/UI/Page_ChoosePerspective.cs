@@ -152,10 +152,17 @@ namespace PerspectiveShift
         private void DrawRecommendedTag(Rect cardRect)
         {
             Text.Font = GameFont.Tiny;
+            var size = Text.CalcSize("PS_Recommended".Translate());
+            DrawRecommendedTagAt(new Vector2(cardRect.xMax - size.x - 14f, cardRect.y - 9f));
+        }
+
+        private void DrawRecommendedTagAt(Vector2 topLeft)
+        {
+            Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.MiddleCenter;
             var label = "PS_Recommended".Translate();
             var size = Text.CalcSize(label);
-            var tagRect = new Rect(cardRect.xMax - size.x - 14f, cardRect.y - 9f, size.x + 14f, 18f);
+            var tagRect = new Rect(topLeft.x, topLeft.y, size.x + 14f, 18f);
             GUI.color = Color.white;
             Widgets.DrawBoxSolid(tagRect, Widgets.WindowBGFillColor);
             GUI.color = Color.Lerp(RecommendedColor, Color.white, RecommendedFlashIntensity());
@@ -277,7 +284,7 @@ namespace PerspectiveShift
                 false);
         }
 
-        private void DrawAuthenticOption(Rect rect, string title, string desc, ref bool value)
+        private void DrawAuthenticOption(Rect rect, string title, string desc, ref bool value, bool recommended)
         {
             if (Widgets.ButtonInvisible(rect))
             {
@@ -295,32 +302,98 @@ namespace PerspectiveShift
             var titleRect = new Rect(inner.x, inner.y, inner.width - checkSize - 110f, 30f);
             Widgets.Label(titleRect, title);
 
+            if (recommended)
+            {
+                var titleSize = Text.CalcSize(title);
+                DrawRecommendedTagAt(new Vector2(titleRect.x + titleSize.x + 12f, titleRect.y + 6f));
+            }
+
             Text.Font = GameFont.Small;
             var descRect = new Rect(inner.x, titleRect.yMax + 8f, inner.width - checkSize - 110f, inner.height - titleRect.height - 8f);
             Widgets.Label(descRect, desc);
             Text.Anchor = TextAnchor.UpperLeft;
         }
 
+        private void DrawSubOptionBracket(Rect subRect, float x)
+        {
+            const float thickness = 2f;
+            const float footLength = 18f;
+
+            float top = subRect.y + 2f;
+            float bottom = subRect.yMax - 8f;
+
+            var color = new Color(1f, 1f, 1f, 0.4f);
+            Widgets.DrawBoxSolid(new Rect(x, top, thickness, bottom - top), color);
+            Widgets.DrawBoxSolid(new Rect(x, bottom - thickness, footLength, thickness), color);
+        }
+
+        private void DrawAuthenticSubOption(Rect rect, string title, string desc, ref bool value)
+        {
+            if (Widgets.ButtonInvisible(rect))
+            {
+                value = !value;
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+
+            var inner = new Rect(rect.x + 20f, rect.y + 6f, rect.width - 40f, rect.height - 12f);
+
+            float checkSize = 24f;
+            Widgets.CheckboxDraw(inner.xMax - checkSize - 100f, inner.y, value, false, checkSize);
+
+            float textWidth = inner.width - checkSize - 110f;
+
+            Text.Font = GameFont.Small;
+            var titleRect = new Rect(inner.x, inner.y, textWidth, 24f);
+            Widgets.Label(titleRect, title);
+
+            GUI.color = new Color(1f, 1f, 1f, 0.6f);
+            var descRect = new Rect(inner.x, titleRect.yMax + 4f, textWidth, inner.height - titleRect.height - 4f);
+            Widgets.Label(descRect, desc);
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+        }
+
         private void DrawAuthenticOptions(Rect rect)
         {
             float panelHeight = 190f;
+            float subHeight = 90f;
+            float subGap = 0f;
+            float subIndent = 45f;
             float gap = 20f;
             float margin = 20f;
             float width = rect.width - margin * 2f;
             float startX = rect.x + margin;
-            float startY = rect.y + (rect.height - (panelHeight * 2f + gap)) / 2f - 20f;
+
+            bool showAwarenessLock = State.allowDirectorInAuthentic && ModCompatibility.SurveillanceShiftLimitedAwareness;
+            float subBlock = showAwarenessLock ? subGap + subHeight : 0f;
+            float startY = rect.y + (rect.height - (panelHeight * 2f + gap + subBlock)) / 2f - 20f;
 
             var r1 = new Rect(startX, startY, width, panelHeight);
             DrawAuthenticOption(r1,
-                "PS_Permadeath".Translate(),
-                "PS_PermadeathDesc".Translate(),
-                ref State.permadeath);
-
-            var r2 = new Rect(startX, startY + panelHeight + gap, width, panelHeight);
-            DrawAuthenticOption(r2,
                 "PS_AllowSwitchingToDirectorMode".Translate(),
                 "PS_AllowSwitchingToDirectorModeDesc".Translate(),
-                ref State.allowDirectorInAuthentic);
+                ref State.allowDirectorInAuthentic,
+                ModCompatibility.ThemingModAvailable);
+
+            float nextY = startY + panelHeight;
+
+            if (showAwarenessLock)
+            {
+                var subRect = new Rect(startX + subIndent, nextY + subGap, width - subIndent, subHeight);
+                DrawSubOptionBracket(subRect, startX + margin);
+                DrawAuthenticSubOption(subRect,
+                    "PS_AwarenessLockedToCharacter".Translate(),
+                    "PS_AwarenessLockedToCharacterDesc".Translate(),
+                    ref State.awarenessLockedToCharacter);
+                nextY = subRect.yMax;
+            }
+
+            var r2 = new Rect(startX, nextY + gap, width, panelHeight);
+            DrawAuthenticOption(r2,
+                "PS_Permadeath".Translate(),
+                "PS_PermadeathDesc".Translate(),
+                ref State.permadeath,
+                false);
         }
 
         private void ShowStep(PageStep next)
