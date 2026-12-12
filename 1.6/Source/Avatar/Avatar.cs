@@ -38,7 +38,13 @@ namespace PerspectiveShift
 
         public void Tick()
         {
-            if (pawn.Downed || !pawn.Spawned || pawn.Map == null || pawn.IsUnderAIControl() || pawn.InMentalState) return;
+            if (!pawn.Spawned || pawn.Map == null)
+            {
+                HandleWorldTravelNeeds();
+                return;
+            }
+
+            if (pawn.Downed || pawn.IsUnderAIControl() || pawn.InMentalState) return;
 
             HandleNeeds();
             HandleAutoNeeds();

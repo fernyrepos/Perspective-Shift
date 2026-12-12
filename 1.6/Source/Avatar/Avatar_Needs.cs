@@ -1,4 +1,5 @@
 using RimWorld;
+using RimWorld.Planet;
 using System.Collections.Generic;
 using Verse;
 using Verse.AI;
@@ -22,6 +23,14 @@ namespace PerspectiveShift
         private Job autoNeedReturnJob;
         private IntVec3? autoNeedReturnCell;
         private bool autoNeedChainActive;
+
+        private void HandleWorldTravelNeeds()
+        {
+            if (pawn.Dead || pawn.needs == null) return;
+            if (pawn.GetCaravan() == null) return;
+
+            HandleSuppressedNeeds();
+        }
 
         private void HandleSuppressedNeeds()
         {

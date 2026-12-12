@@ -155,15 +155,15 @@
     <PS_RequirePawnInFactionDesc>Ensures you can only take control of pawns that are part of your faction. Disable carefully, this is unsupported and only meant for fooling around.</PS_RequirePawnInFactionDesc>
 
   <PS_NoPlayerRestNeed>Disable player rest need</PS_NoPlayerRestNeed>
-  <PS_NoPlayerRestNeedDesc>While inhabiting a character, their rest need stays full.</PS_NoPlayerRestNeedDesc>
+  <PS_NoPlayerRestNeedDesc>While inhabiting a character, their rest need stays full. This also holds while they are travelling in a caravan on the world map.</PS_NoPlayerRestNeedDesc>
   <PS_NoPlayerFoodNeed>Disable player food need</PS_NoPlayerFoodNeed>
-  <PS_NoPlayerFoodNeedDesc>While inhabiting a character, their food need stays full.</PS_NoPlayerFoodNeedDesc>
+  <PS_NoPlayerFoodNeedDesc>While inhabiting a character, their food need stays full. This also holds while they are travelling in a caravan on the world map.</PS_NoPlayerFoodNeedDesc>
   <PS_NoPlayerRecreationNeed>Disable player recreation need</PS_NoPlayerRecreationNeed>
-  <PS_NoPlayerRecreationNeedDesc>While inhabiting a character, their recreation need stays full.</PS_NoPlayerRecreationNeedDesc>
+  <PS_NoPlayerRecreationNeedDesc>While inhabiting a character, their recreation need stays full. This also holds while they are travelling in a caravan on the world map.</PS_NoPlayerRecreationNeedDesc>
   <PS_NoPlayerHygieneNeed>Disable player hygiene need</PS_NoPlayerHygieneNeed>
-  <PS_NoPlayerHygieneNeedDesc>While inhabiting a character, their hygiene need stays full. Requires Dubs Bad Hygiene.</PS_NoPlayerHygieneNeedDesc>
+  <PS_NoPlayerHygieneNeedDesc>While inhabiting a character, their hygiene need stays full, including while they are travelling in a caravan on the world map. Requires Dubs Bad Hygiene.</PS_NoPlayerHygieneNeedDesc>
   <PS_NoPlayerBladderNeed>Disable player bladder need</PS_NoPlayerBladderNeed>
-  <PS_NoPlayerBladderNeedDesc>While inhabiting a character, their bladder need stays full. Requires Dubs Bad Hygiene.</PS_NoPlayerBladderNeedDesc>
+  <PS_NoPlayerBladderNeedDesc>While inhabiting a character, their bladder need stays full, including while they are travelling in a caravan on the world map. Requires Dubs Bad Hygiene.</PS_NoPlayerBladderNeedDesc>
   <PS_NoPlayerMentalBreaks>Disable player mental breaks</PS_NoPlayerMentalBreaks>
   <PS_NoPlayerMentalBreaksDesc>While inhabiting a character, they will not have mental breaks and no break risk alert is raised for them. Mental states forced by other sources, such as a berserk pulser, still apply.</PS_NoPlayerMentalBreaksDesc>
     <PS_HideGizmosOnWorldMap>Hide inhabited gizmos on world map screen</PS_HideGizmosOnWorldMap>

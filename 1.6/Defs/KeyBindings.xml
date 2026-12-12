@@ -80,6 +80,7 @@
         <defName>PS_ToggleDirectorView</defName>
         <label>Toggle director view</label>
         <category>PS_Controls</category>
+        <defaultKeyCodeA>P</defaultKeyCodeA>
     </KeyBindingDef>
 
     <KeyBindingDef>
