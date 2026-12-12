@@ -108,7 +108,7 @@ namespace PerspectiveShift
                 HandleRecreationBinding();
             }
             bool mouseOverGizmo = MapGizmoUtility.LastMouseOverGizmo != null || gizmoBounds.Contains(UI.MousePositionOnUIInverted);
-            bool mouseOverUI = IsMouseOverUI() || IsMouseOverColonistBar();
+            bool mouseOverUI = State.SleepHidesMap || IsMouseOverUI() || IsMouseOverColonistBar();
             DrawEquipHint(mouseOverUI || mouseOverGizmo || WorldRendererUtility.WorldSelected);
             DrawFishingAlert();
             HandleHoldToFire(mouseOverGizmo, mouseOverUI);
